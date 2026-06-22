@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>+20 días</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#botonFecha{
+    width:80vw;
+    max-width:350px;
+    min-height:150px;
+    border:none;
+    border-radius:30px;
+    background:#1e90ff;
+    color:white;
+    font-size:2rem;
+    font-family:Arial,sans-serif;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<button id="botonFecha" onclick="sumar20Dias()">‎</button>
+
+<script>
+function sumar20Dias() {
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() + 20);
+
+    const texto = fecha.toLocaleDateString('es-ES', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    document.getElementById('botonFecha').textContent = texto;
+}
+</script>
+
+</body>
+</html>
